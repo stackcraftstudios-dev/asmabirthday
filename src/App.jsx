@@ -45,6 +45,17 @@ const GIFT_MESSAGES = [
   'Here is to all the little things still waiting for us.',
   'You are loved in the loud, quiet, everyday ways.',
   'My favorite hello. My favorite goodnight. My Asma.',
+  'Warning: may cause excessive smiling and cake-based decisions.',
+  'I would choose you again, even if you ate the last slice.',
+];
+
+const FUNNY_RESULTS = [
+  'Result: Asma is 100% more charming than the control group.',
+  'Observation: the cake has requested a transfer to a better bakery.',
+  'Conclusion: late-night chats are not a bug. They are a feature.',
+  'Statistically significant levels of smiling detected.',
+  'Warning: do not leave this website unattended near a heart.',
+  'The prayer-o-meter is functioning at full divine capacity.',
 ];
 
 const STARS = Array.from({ length: 42 }, (_, index) => ({
@@ -202,6 +213,8 @@ function App() {
   const [wish, setWish] = useState(getSavedWish);
   const [wishInput, setWishInput] = useState('');
   const [moonSecret, setMoonSecret] = useState(false);
+  const [sillyMode, setSillyMode] = useState(false);
+  const [funnyIndex, setFunnyIndex] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
@@ -222,6 +235,19 @@ function App() {
   };
 
   const openGift = () => setGiftOpen(true);
+
+  const toggleSillyMode = () => {
+    const next = !sillyMode;
+    setSillyMode(next);
+    notify(next ? 'Silly mode on. The cake has been warned.' : 'Serious mode restored. The cake is relieved.');
+  };
+
+  const runBirthdayTest = () => {
+    setFunnyIndex((index) => (index + 1) % FUNNY_RESULTS.length);
+    setSillyMode(true);
+    celebrate();
+    notify('Test complete. Asma remains unusually adorable.');
+  };
 
   const showReason = (index) => {
     setOpenReason(index);
@@ -327,6 +353,24 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const elements = document.querySelectorAll('[data-reveal]');
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach((element) => element.classList.add('is-visible'));
+      return undefined;
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -35px' });
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!giftOpen && openReason === null) return undefined;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -344,7 +388,7 @@ function App() {
   }, [giftOpen, openReason]);
 
   return (
-    <div className="site-shell">
+    <div className={`site-shell ${sillyMode ? 'silly-mode' : ''}`}>
       <div className="star-field" aria-hidden="true">
         {STARS.map((star, index) => (
           <span
@@ -391,8 +435,14 @@ function App() {
               <button className="secondary-button" onClick={() => scrollTo('wish')}>
                 Make a wish <Heart size={17} />
               </button>
+              <button className={`silly-button ${sillyMode ? 'is-active' : ''}`} onClick={toggleSillyMode} aria-pressed={sillyMode}>
+                <WandSparkles size={17} /> {sillyMode ? 'Serious mode' : 'Silly mode'}
+              </button>
             </div>
             <div className="hero-footnote"><span className="tiny-heart">♥</span> A little something from me, to you.</div>
+            {sillyMode && (
+              <div className="silly-banner" role="status"><WandSparkles size={16} /> SILLY MODE ON · maximum cuteness, zero dignity</div>
+            )}
           </div>
 
           <div className="hero-art">
@@ -400,6 +450,14 @@ function App() {
             <span className="doodle doodle-one" aria-hidden="true">✦</span>
             <span className="doodle doodle-two" aria-hidden="true">♡</span>
             <span className="doodle doodle-three" aria-hidden="true">✦</span>
+            {sillyMode && (
+              <div className="silly-emoji-layer" aria-hidden="true">
+                <span className="silly-emoji silly-emoji-one">😂</span>
+                <span className="silly-emoji silly-emoji-two">🍰</span>
+                <span className="silly-emoji silly-emoji-three">🎉</span>
+                <span className="silly-emoji silly-emoji-four">💛</span>
+              </div>
+            )}
             <BirthdayCake litCandles={litCandles} onToggleCandle={toggleCandle} />
             <button className="floating-gift" onClick={openGift} aria-label="Open a tiny surprise">
               <Gift size={21} />
@@ -418,12 +476,12 @@ function App() {
         </section>
 
         <section className="story-section section" id="story">
-          <div className="section-heading centered-heading">
+          <div className="section-heading centered-heading" data-reveal>
             <span className="section-kicker">A little note for you</span>
             <h2>You make the whole world<br />feel softer.</h2>
             <p>You pray for me. We talk every night after twelve. And somewhere between those late-night conversations and all the little things you do, you became my favorite person.</p>
           </div>
-          <div className="memory-grid">
+          <div className="memory-grid" data-reveal>
             <article className="memory-card memory-card-lavender">
               <div className="memory-icon"><Moon size={23} /></div>
               <span className="memory-label">After twelve</span>
@@ -446,7 +504,7 @@ function App() {
               <span className="card-doodle" aria-hidden="true">✦</span>
             </article>
           </div>
-          <div className="quote-strip">
+          <div className="quote-strip" data-reveal>
             <span className="quote-mark">“</span>
             <p>You are my favorite hello and my hardest goodnight.</p>
             <Heart size={19} fill="currentColor" />
@@ -454,7 +512,7 @@ function App() {
         </section>
 
         <section className="reasons-section section" id="reasons">
-          <div className="section-heading reasons-heading">
+          <div className="section-heading reasons-heading" data-reveal>
             <div>
               <span className="section-kicker">16 little reasons</span>
               <h2>Why I love you</h2>
@@ -465,7 +523,7 @@ function App() {
               <div className="progress-track"><span style={{ width: `${(readReasons.length / 16) * 100}%` }} /></div>
             </div>
           </div>
-          <div className="reasons-grid">
+          <div className="reasons-grid" data-reveal>
             {REASONS.map((reason, index) => (
               <button
                 key={reason.title}
@@ -482,8 +540,33 @@ function App() {
           <p className="explore-hint"><WandSparkles size={16} /> Tap any little star. There is a note waiting inside.</p>
         </section>
 
+        <section className="report-section section" id="report">
+          <div className="report-card" data-reveal>
+            <div className="report-heading">
+              <div>
+                <span className="section-kicker">Highly scientific research</span>
+                <h2>The Asma birthday report</h2>
+                <p>Peer-reviewed by absolutely no one.</p>
+              </div>
+              <div className="report-stamp" aria-hidden="true">100%<span>cute</span></div>
+            </div>
+            <div className="report-stats">
+              <div className="report-stat"><strong>100%</strong><span>cute-o-meter</span></div>
+              <div className="report-stat"><strong>∞</strong><span>late-night chat energy</span></div>
+              <div className="report-stat"><strong>{litCandles.filter((lit) => lit).length}/5</strong><span>candles still lit</span></div>
+            </div>
+            <div className="report-result" aria-live="polite">
+              <Sparkles size={19} />
+              <p key={funnyIndex}>{FUNNY_RESULTS[funnyIndex]}</p>
+            </div>
+            <button className="report-button" onClick={runBirthdayTest}>
+              Run the tests again <WandSparkles size={17} />
+            </button>
+          </div>
+        </section>
+
         <section className="wish-section section" id="wish">
-          <div className="wish-copy">
+          <div className="wish-copy" data-reveal>
             <span className="section-kicker">A wish for your birthday</span>
             <h2>What do you<br />wish for?</h2>
             <p>Write it here and I will keep it safe in this little jar. No need to share it with anyone else.</p>
@@ -506,7 +589,7 @@ function App() {
               <div className="wish-saved"><Check size={16} /><span>Your wish is saved on this device.</span></div>
             )}
           </div>
-          <div className="wish-jar-wrap">
+          <div className="wish-jar-wrap" data-reveal>
             <div className="jar-sparkle jar-sparkle-one" aria-hidden="true">✦</div>
             <div className="jar-sparkle jar-sparkle-two" aria-hidden="true">✦</div>
             <div className="wish-jar" aria-label="A jar holding your birthday wish">
@@ -527,7 +610,7 @@ function App() {
         </section>
 
         <section className="night-section section" id="night">
-          <div className="night-copy">
+          <div className="night-copy" data-reveal>
             <span className="section-kicker light">A little after-hours secret</span>
             <h2>After twelve, the stars<br />keep our secrets.</h2>
             <p>You make prayers for me. I will always be grateful for that—and for every night we get to talk.</p>
@@ -537,7 +620,7 @@ function App() {
             </button>
             {moonSecret && <p className="moon-secret">P.S. I love our late-night talks, too. Goodnight, my favorite person. 🌙</p>}
           </div>
-          <div className="night-art" aria-hidden="true">
+          <div className="night-art" aria-hidden="true" data-reveal>
             <div className="night-orbit night-orbit-one" />
             <div className="night-orbit night-orbit-two" />
             <div className="big-moon"><Moon size={92} strokeWidth={1.2} /></div>
@@ -549,7 +632,7 @@ function App() {
         </section>
 
         <section className="final-section section">
-          <div className="final-card">
+          <div className="final-card" data-reveal>
             <div className="final-flower" aria-hidden="true"><Flower2 size={31} /></div>
             <span className="section-kicker">One last thing</span>
             <h2>I hope your birthday is<br />as lovely as you are.</h2>
