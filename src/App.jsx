@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import GiftCorner from './GiftCorner.jsx';
 import Pinata from './Pinata.jsx';
+import SurpriseBubbles from './SurpriseBubbles.jsx';
 
 const CONFETTI_COLORS = ['#f47f9b', '#ffbd69', '#b9a0f8', '#82d7c5', '#fff4df'];
 
@@ -554,6 +555,8 @@ function App() {
             <Heart size={19} fill="currentColor" />
           </div>
         </section>
+
+        <SurpriseBubbles />
 
         <section className="reasons-section section" id="reasons">
           <div className="section-heading reasons-heading" data-reveal>

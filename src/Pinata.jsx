@@ -49,9 +49,10 @@ const CANDY_SHOWER = [
 }));
 
 const PINATA_MESSAGES = [
-  'Candy avalanche detected. Please remain emotionally prepared.',
-  'The donkey has released its candy reserves.',
-  'Candy count: concerning. Vibes: immaculate.',
+  'The piñata is feeling suspiciously full.',
+  'BONK! One hit down. The donkey is wobbling.',
+  'BONK! One more and we find out what is inside.',
+  'POP! Candy avalanche detected. Please remain emotionally prepared.',
 ];
 
 function PinataDonkey() {
@@ -108,15 +109,50 @@ function PinataDonkey() {
   );
 }
 
-export default function Pinata() {
-  const [burst, setBurst] = useState(0);
+function PinataBat() {
+  return (
+    <svg className="pinata-bat" viewBox="0 0 160 160" aria-hidden="true">
+      <defs>
+        <linearGradient id="pinata-bat-wood" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stopColor="#ffe29a" />
+          <stop offset="55%" stopColor="#eeb16f" />
+          <stop offset="100%" stopColor="#c77c58" />
+        </linearGradient>
+      </defs>
+      <path d="M30 139L82 82" stroke="#754b3e" strokeWidth="20" strokeLinecap="round" />
+      <path d="M30 139L82 82" stroke="#b87958" strokeWidth="12" strokeLinecap="round" />
+      <path d="M39 128l12 10M51 115l12 10M63 102l12 10" stroke="#754b3e" strokeWidth="4" strokeLinecap="round" />
+      <path d="M75 82C50 65 45 35 65 18C85 1 120 12 132 35C144 58 126 82 103 91Z" fill="url(#pinata-bat-wood)" stroke="#8b5a4a" strokeWidth="4" strokeLinejoin="round" />
+      <path d="M72 70C60 48 72 30 91 25" fill="none" stroke="#fff0c7" strokeWidth="7" strokeLinecap="round" opacity="0.65" />
+      <circle cx="112" cy="40" r="5" fill="#c77c58" opacity="0.65" />
+    </svg>
+  );
+}
 
-  const releaseCandy = () => {
-    setBurst((value) => value + 1);
+export default function Pinata() {
+  const [hits, setHits] = useState(0);
+  const [burstCount, setBurstCount] = useState(0);
+  const [swing, setSwing] = useState(0);
+  const popped = hits >= 3;
+  const remainingHits = 3 - hits;
+
+  const hitPinata = () => {
+    if (popped) {
+      setHits(0);
+      setBurstCount(0);
+      setSwing((value) => value + 1);
+      return;
+    }
+
+    const nextHits = hits + 1;
+    setHits(nextHits);
+    setSwing((value) => value + 1);
+    if (nextHits === 3) setBurstCount((value) => value + 1);
+
     confetti({
-      particleCount: 120,
-      spread: 110,
-      startVelocity: 38,
+      particleCount: nextHits === 3 ? 150 : 30,
+      spread: nextHits === 3 ? 110 : 55,
+      startVelocity: nextHits === 3 ? 42 : 28,
       origin: { y: 0.55 },
       colors: ['#f47f9b', '#ffbd69', '#b9a0f8', '#82d7c5', '#fff4df'],
       disableForReducedMotion: true,
@@ -129,21 +165,23 @@ export default function Pinata() {
         <div className="pinata-copy">
           <span className="section-kicker">Candy-based party planning</span>
           <h2>Piñata,<br />please.</h2>
-          <p>A donkey-shaped piñata with enough candy to become a food group. Tap it and prepare for a small avalanche.</p>
-          <button className="pinata-button" onClick={releaseCandy}>
-            <Sparkles size={18} /> {burst ? 'More candy, please' : 'Tap for candy chaos'}
+          <p>Three bat hits. One extremely dramatic candy avalanche. The donkey has agreed to all of this.</p>
+          <button className="pinata-button" onClick={hitPinata}>
+            <Sparkles size={18} /> {popped ? 'Refill the piñata' : hits === 0 ? 'Swing the bat' : `Swing again · ${remainingHits} to go`}
           </button>
-          <p className="pinata-message" aria-live="polite">
-            {burst ? PINATA_MESSAGES[(burst - 1) % PINATA_MESSAGES.length] : 'The piñata is feeling suspiciously full.'}
-          </p>
-          <span className="pinata-badge">🍬 candy count: probably too high</span>
+          <p className="pinata-message" aria-live="polite">{PINATA_MESSAGES[hits]}</p>
+          <span className="pinata-badge">🍬 {hits}/3 bonks · candy count: probably too high</span>
         </div>
 
-        <div className={`pinata-stage ${burst ? 'has-burst' : ''}`}>
+        <div className={`pinata-stage ${popped ? 'has-burst' : ''} ${hits > 0 ? 'has-hits' : ''}`}>
           <div className="pinata-stage-glow" aria-hidden="true" />
-          <div className={`pinata-character ${burst ? 'is-bursting' : ''}`} key={burst}>
+          <div className={`pinata-character ${hits > 0 && !popped ? 'is-hit' : ''} ${popped ? 'is-popped' : ''}`} key={hits}>
             <PinataDonkey />
           </div>
+          <div className={`pinata-bat-wrap ${swing > 0 ? 'is-swinging' : ''}`} key={swing} aria-hidden="true">
+            <PinataBat />
+          </div>
+          {hits > 0 && <span className="pinata-impact" key={`impact-${swing}`} aria-hidden="true">{popped ? 'POP!' : 'BONK!'}</span>}
           <div className="pinata-candy-pile" aria-hidden="true">
             {CANDY_PILE.map((candy, index) => (
               <span
@@ -160,8 +198,8 @@ export default function Pinata() {
               </span>
             ))}
           </div>
-          {burst > 0 && (
-            <div className="pinata-candy-shower" key={`shower-${burst}`} aria-hidden="true">
+          {popped && (
+            <div className="pinata-candy-shower" key={`shower-${burstCount}`} aria-hidden="true">
               {CANDY_SHOWER.map((candy, index) => (
                 <span
                   className="pinata-shower-candy"
@@ -180,7 +218,9 @@ export default function Pinata() {
           )}
           <span className="pinata-spark pinata-spark-one" aria-hidden="true">✦</span>
           <span className="pinata-spark pinata-spark-two" aria-hidden="true">✧</span>
-          <p className="pinata-hint">{burst ? 'Candy everywhere. Normal.' : 'psst… give the donkey a tap'}</p>
+          <p className="pinata-hint">
+            {popped ? 'Candy everywhere. Normal.' : hits === 0 ? 'psst… the bat is ready' : `${remainingHits} hit${remainingHits === 1 ? '' : 's'} until pop`}
+          </p>
         </div>
       </div>
     </section>
