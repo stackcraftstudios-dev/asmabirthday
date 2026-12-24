@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Gift } from 'lucide-react';
 
@@ -110,18 +110,28 @@ function GiftLidArt() {
 export default function GiftCorner() {
   const [selected, setSelected] = useState(0);
   const [opened, setOpened] = useState(false);
-  const [spin, setSpin] = useState(0);
+  const replayTimer = useRef(null);
   const gift = GIFTS[selected];
 
+  useEffect(() => () => window.clearTimeout(replayTimer.current), []);
+
   const selectGift = (index) => {
+    window.clearTimeout(replayTimer.current);
     setSelected(index);
     setOpened(false);
-    setSpin(0);
   };
 
   const openGift = () => {
-    setOpened(true);
-    setSpin((value) => value + 1);
+    window.clearTimeout(replayTimer.current);
+    if (opened) {
+      setOpened(false);
+      replayTimer.current = window.setTimeout(() => {
+        setOpened(true);
+        replayTimer.current = null;
+      }, 140);
+    } else {
+      setOpened(true);
+    }
     confetti({
       particleCount: 90,
       spread: 80,
@@ -165,7 +175,7 @@ export default function GiftCorner() {
             {selected === 0 ? <FluffyBunny /> : <div className="gift-emoji">{gift.emoji}</div>}
           </div>
           <div className="gift-box-3d">
-            <div className="gift-box-spin" key={spin}>
+            <div className="gift-box-spin">
               <GiftBoxArt />
               <GiftLidArt />
             </div>
