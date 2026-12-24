@@ -57,19 +57,28 @@ const FUNNY_RESULTS = [
   'Warning: do not leave this website unattended near a heart.',
   'The prayer-o-meter is functioning at full divine capacity.',
   'The cake has filed for emotional support.',
-  'Clingsy has been added to the employee handbook.',
-  'Warning: excessive gremlin energy detected nearby.',
+  'The Clingy-o-meter has exceeded its safe operating range.',
+  'The last slice of cake has requested legal representation.',
 ];
 
-const CLINGSY_MESSAGES = [
-  'Clingsy has attached himself to this webpage. Please advise.',
-  'Clingsy would like to formally request more cake.',
-  'Clingsy is clinging to your cursor out of professional curiosity.',
-  'Clingsy has filed a complaint about the lack of snacks.',
-  'Clingsy says the candles are looking nervous.',
-  'Clingsy would like to be carried everywhere. He brought a tiny backpack.',
-  'Clingsy has hidden behind the wish jar. He is not sorry.',
-  'Clingsy requests one extremely small nap on your keyboard.',
+const CLINGY_MESSAGES = [
+  'Clingy to the last slice of cake. It is not sharing.',
+  'Clingy to the Wi-Fi. The Wi-Fi has filed a noise complaint.',
+  'Clingy to one sock. The other sock has left the chat.',
+  'Clingy to the wish jar. Please do not tell the jar.',
+  'Clingy to the playlist. Skip track? Absolutely not.',
+  'Clingy to the cozy blanket. It has claimed you as its favorite object.',
+  'Clingy to the last fry. A bold and questionable life choice.',
+  'Clingy to the group chat. You have been muted for your own good.',
+  'Clingy to the birthday candle. It is not going anywhere.',
+];
+
+const CLINGY_LEVELS = [
+  'SUSPICIOUSLY CLINGY',
+  'VERY CLINGY',
+  'EXTREMELY CLINGY',
+  'MAXIMUM CLING',
+  'ABSOLUTE CLING UNIT',
 ];
 
 const STARS = Array.from({ length: 42 }, (_, index) => ({
@@ -229,7 +238,7 @@ function App() {
   const [moonSecret, setMoonSecret] = useState(false);
   const [sillyMode, setSillyMode] = useState(false);
   const [funnyIndex, setFunnyIndex] = useState(0);
-  const [clingsyIndex, setClingsyIndex] = useState(0);
+  const [clingyIndex, setClingyIndex] = useState(0);
   const [musicPlaying, setMusicPlaying] = useState(false);
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
@@ -264,11 +273,11 @@ function App() {
     notify('Test complete. Asma remains unusually adorable.');
   };
 
-  const boopClingsy = () => {
-    setClingsyIndex((index) => (index + 1) % CLINGSY_MESSAGES.length);
+  const makeClingier = () => {
+    setClingyIndex((index) => (index + 1) % CLINGY_MESSAGES.length);
     setSillyMode(true);
     celebrate();
-    notify('Clingsy has been booped. He is now 10% more attached.');
+    notify('Clinginess increased by 10%. No notes.');
   };
 
   const showReason = (index) => {
@@ -419,6 +428,8 @@ function App() {
         <span className="background-star background-star-two">☾</span>
         <span className="background-star background-star-three">✧</span>
         <span className="background-star background-star-four">✦</span>
+        <span className="background-star background-star-five">✧</span>
+        <span className="background-star background-star-six">✦</span>
       </div>
       <div className="star-field" aria-hidden="true">
         {STARS.map((star, index) => (
@@ -596,42 +607,31 @@ function App() {
           </div>
         </section>
 
-        <section className="clingsy-section section" id="clingsy">
-          <div className="clingsy-card" data-reveal>
-            <div className="clingsy-scene" aria-hidden="true">
-              <span className="clingsy-spark clingsy-spark-one">✦</span>
-              <span className="clingsy-spark clingsy-spark-two">✧</span>
-              <svg className="clingsy-ghost" viewBox="0 0 180 200">
-                <defs>
-                  <linearGradient id="clingsy-gradient" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#f4e8ff" />
-                    <stop offset="100%" stopColor="#cbb9e8" />
-                  </linearGradient>
-                </defs>
-                <path d="M25 176V84C25 36 52 10 90 10s65 26 65 74v92l-22-15-22 15-21-15-22 15-22-15-22 15z" fill="url(#clingsy-gradient)" stroke="#b7a2d2" strokeWidth="3" strokeLinejoin="round" />
-                <path d="M25 105C5 105 5 135 25 135M155 105c20 0 20 30 0 30" fill="none" stroke="#b7a2d2" strokeWidth="8" strokeLinecap="round" />
-                <ellipse cx="65" cy="83" rx="10" ry="15" fill="#594563" />
-                <ellipse cx="115" cy="83" rx="10" ry="15" fill="#594563" />
-                <circle cx="68" cy="78" r="3" fill="#fff" />
-                <circle cx="118" cy="78" r="3" fill="#fff" />
-                <path d="M75 117Q90 132 105 117" fill="none" stroke="#694e72" strokeWidth="5" strokeLinecap="round" />
-                <ellipse cx="48" cy="108" rx="10" ry="5" fill="#e7a9c1" opacity="0.65" />
-                <ellipse cx="132" cy="108" rx="10" ry="5" fill="#e7a9c1" opacity="0.65" />
-                <path d="M90 35l5 10 10 5-10 5-5 10-5-10-10-5 10-5z" fill="#f4cf7a" />
-              </svg>
-              <span className="clingsy-shadow" />
-            </div>
-            <div className="clingsy-copy">
-              <span className="section-kicker">A highly clingy little gremlin</span>
-              <h2>Clingsy has moved in.</h2>
-              <p>He has no personal space and a serious snack problem. Please do not encourage him.</p>
-              <div className="clingsy-message" aria-live="polite">
-                <p key={clingsyIndex}>{CLINGSY_MESSAGES[clingsyIndex]}</p>
+        <section className="clingy-section section" id="clingy">
+          <div className="clingy-card" data-reveal>
+            <div className="clingy-heading">
+              <div>
+                <span className="section-kicker">Officially unscientific measurements</span>
+                <h2>The Clingy-o-meter</h2>
+                <p>Measuring things that refuse to let go. Scientific accuracy not guaranteed.</p>
               </div>
-              <button className="clingsy-button" onClick={boopClingsy}>
-                Boop Clingsy <WandSparkles size={17} />
-              </button>
+              <div className="clingy-level" aria-hidden="true">
+                <span>CLING LEVEL</span>
+                <strong>{CLINGY_LEVELS[clingyIndex % CLINGY_LEVELS.length]}</strong>
+                <small>100% certified nonsense</small>
+              </div>
             </div>
+            <div className="clingy-objects" aria-hidden="true">
+              <span className="clingy-object">🍰<small>last slice</small></span>
+              <span className="clingy-object">📶<small>Wi-Fi</small></span>
+              <span className="clingy-object">🧦<small>one sock</small></span>
+            </div>
+            <div className="clingy-message" aria-live="polite">
+              <p key={clingyIndex}>{CLINGY_MESSAGES[clingyIndex]}</p>
+            </div>
+            <button className="clingy-button" onClick={makeClingier}>
+              Make it clingier <WandSparkles size={17} />
+            </button>
           </div>
         </section>
 

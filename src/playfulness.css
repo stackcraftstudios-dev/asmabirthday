@@ -1,4 +1,16 @@
-/* A living, gently drifting background */
+/* The whole page background is animated */
+.site-shell {
+  background: linear-gradient(120deg, #fffaf6 0%, #fff0f5 22%, #f2e9fa 45%, #eaf5ef 68%, #fffaf6 100%);
+  background-size: 300% 300%;
+  animation: pageBackgroundShift 22s ease-in-out infinite;
+}
+
+.site-shell.silly-mode {
+  background: linear-gradient(120deg, #fff0f5 0%, #f3e5ff 25%, #fff3d9 50%, #e5f5ef 75%, #fff0f5 100%);
+  background-size: 300% 300%;
+  animation-duration: 8s;
+}
+
 .animated-background {
   position: fixed;
   z-index: 0;
@@ -8,8 +20,20 @@
   transition: background 500ms ease;
 }
 
+.animated-background::before {
+  position: absolute;
+  z-index: 0;
+  inset: -25%;
+  background-image: radial-gradient(rgba(181, 138, 201, 0.35) 1.5px, transparent 1.5px);
+  background-size: 72px 72px;
+  content: "";
+  opacity: 0.22;
+  animation: backgroundGridDrift 24s linear infinite;
+}
+
 .background-blob {
   position: absolute;
+  z-index: 1;
   width: 45vw;
   height: 45vw;
   min-width: 320px;
@@ -45,6 +69,7 @@
 
 .background-star {
   position: absolute;
+  z-index: 2;
   color: #b58ac9;
   font-family: Georgia, "Times New Roman", serif;
   line-height: 1;
@@ -56,6 +81,8 @@
 .background-star-two { top: 32%; right: 8%; color: #d2a1d0; font-size: 42px; animation-delay: -4s; }
 .background-star-three { bottom: 20%; left: 12%; color: #e0b47e; font-size: 28px; animation-delay: -7s; }
 .background-star-four { right: 16%; bottom: 12%; font-size: 18px; animation-delay: -2s; }
+.background-star-five { top: 62%; left: 44%; color: #d2a1d0; font-size: 22px; animation-delay: -5s; }
+.background-star-six { right: 5%; bottom: 35%; color: #e0b47e; font-size: 16px; animation-delay: -9s; }
 
 .silly-mode .animated-background {
   background: rgba(102, 60, 110, 0.06);
@@ -72,152 +99,222 @@
   animation-duration: 5s;
 }
 
-/* Clingsy, the extremely attached little gremlin */
-.clingsy-section {
+.silly-mode .animated-background::before {
+  opacity: 0.35;
+  animation-duration: 12s;
+}
+
+/* The Clingy-o-meter */
+.clingy-section {
   padding-top: 35px;
   padding-bottom: 35px;
 }
 
-.clingsy-card {
+.clingy-card {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-  align-items: center;
-  gap: 35px;
   padding: 38px 42px;
   overflow: hidden;
-  border: 1px solid rgba(231, 190, 220, 0.25);
+  border: 1px solid #ead5a9;
   border-radius: 28px;
-  background: linear-gradient(135deg, #493655, #6b4968);
-  box-shadow: 0 18px 40px rgba(75, 53, 91, 0.12);
+  background: linear-gradient(135deg, #fff5d9 0%, #f9e8f3 58%, #eee5fa 100%);
 }
 
-.clingsy-card::before {
+.clingy-card::before,
+.clingy-card::after {
   position: absolute;
-  top: -100px;
-  right: -70px;
-  width: 280px;
-  height: 280px;
-  border: 1px solid rgba(239, 195, 222, 0.18);
   border-radius: 50%;
   content: "";
   pointer-events: none;
 }
 
-.clingsy-scene {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 280px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(239, 211, 239, 0.16), transparent 68%);
+.clingy-card::before {
+  top: -90px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  background: rgba(255, 255, 255, 0.35);
 }
 
-.clingsy-ghost {
-  position: relative;
-  z-index: 2;
-  width: 180px;
-  height: 200px;
-  overflow: visible;
-  filter: drop-shadow(0 14px 14px rgba(28, 15, 38, 0.2));
-  animation: clingsyFloat 3s ease-in-out infinite;
+.clingy-card::after {
+  bottom: -110px;
+  left: -70px;
+  width: 250px;
+  height: 250px;
+  background: rgba(213, 183, 231, 0.18);
 }
 
-.clingsy-shadow {
-  position: absolute;
-  bottom: 24px;
-  width: 130px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(25, 13, 34, 0.28);
-  filter: blur(8px);
-  animation: clingsyShadow 3s ease-in-out infinite;
-}
-
-.clingsy-spark {
-  position: absolute;
-  z-index: 3;
-  color: #f0c4dc;
-  font-family: Georgia, "Times New Roman", serif;
-  animation: clingsySpark 2.4s ease-in-out infinite;
-}
-
-.clingsy-spark-one { top: 35px; right: 35px; font-size: 25px; }
-.clingsy-spark-two { bottom: 48px; left: 30px; color: #f1cf83; font-size: 18px; animation-delay: -1s; }
-
-.clingsy-copy {
+.clingy-heading {
   position: relative;
   z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
 }
 
-.clingsy-copy .section-kicker {
-  color: #e5b1cf;
-}
-
-.clingsy-copy h2 {
-  margin: 12px 0 14px;
-  color: #fff5fb;
+.clingy-heading h2 {
+  margin: 10px 0 8px;
+  color: #614457;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 42px;
+  font-size: 40px;
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.1;
 }
 
-.clingsy-copy > p {
-  max-width: 500px;
+.clingy-heading p {
+  max-width: 570px;
   margin: 0;
-  color: #d9c4df;
-  font-size: 14px;
-  line-height: 1.7;
+  color: #a08491;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
-.clingsy-message {
-  margin-top: 22px;
-  padding: 16px 18px;
-  border: 1px solid rgba(255, 235, 248, 0.16);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.08);
+.clingy-level {
+  display: flex;
+  flex: 0 0 160px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 108px;
+  padding: 12px;
+  border: 2px dashed #c18a9e;
+  border-radius: 20px;
+  color: #ad6f8b;
+  background: rgba(255, 255, 255, 0.35);
+  text-align: center;
+  transform: rotate(5deg);
+  animation: clingyLevelWobble 4s ease-in-out infinite;
 }
 
-.clingsy-message p {
-  margin: 0;
-  color: #fff0f7;
+.clingy-level > span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.clingy-level strong {
+  margin: 7px 0;
   font-family: Georgia, "Times New Roman", serif;
-  font-size: 18px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.clingy-level small {
+  color: #b18a9d;
+  font-size: 8px;
+  letter-spacing: 0.04em;
+}
+
+.clingy-objects {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 28px 0 24px;
+}
+
+.clingy-objects::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 15%;
+  left: 15%;
+  border-top: 2px dashed rgba(177, 138, 157, 0.35);
+  content: "";
+}
+
+.clingy-object {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  height: 104px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 18px rgba(116, 74, 112, 0.08);
+  font-size: 34px;
+  animation: clingyObjectFloat 3s ease-in-out infinite;
+}
+
+.clingy-object:nth-child(2) { animation-delay: -1s; }
+.clingy-object:nth-child(3) { animation-delay: -2s; }
+
+.clingy-object small {
+  margin-top: 6px;
+  color: #9b7e91;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.clingy-message {
+  position: relative;
+  z-index: 1;
+  padding: 16px 18px;
+  border: 1px solid #f0dfc0;
+  border-radius: 14px;
+  background: rgba(255, 250, 240, 0.8);
+}
+
+.clingy-message p {
+  margin: 0;
+  color: #9a6c82;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
   font-style: italic;
   line-height: 1.45;
-  animation: clingsyMessageIn 400ms ease both;
+  animation: clingyMessageIn 400ms ease both;
 }
 
-.clingsy-button {
+.clingy-button {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   margin-top: 20px;
   padding: 12px 17px;
-  border: 1px solid #f0d18c;
+  border: 1px solid #c49a62;
   border-radius: 12px;
-  color: #5b4152;
-  background: #f3d48a;
+  color: #705344;
+  background: #ffdf8e;
   font-size: 12px;
   font-weight: 700;
   transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
 }
 
-.clingsy-button:hover {
-  background: #ffe3a0;
-  box-shadow: 0 8px 18px rgba(25, 13, 34, 0.18);
-  transform: translateY(-3px) rotate(-2deg);
+.clingy-button:hover {
+  background: #ffd477;
+  box-shadow: 0 8px 18px rgba(155, 112, 62, 0.13);
+  transform: translateY(-3px) rotate(-1deg);
 }
 
-.silly-mode .clingsy-ghost {
-  animation: clingsyDance 1.2s ease-in-out infinite;
+.silly-mode .clingy-level {
+  animation-duration: 1.5s;
 }
 
-.silly-mode .clingsy-spark {
-  animation-duration: 1s;
+.silly-mode .clingy-object {
+  animation-duration: 1.2s;
+}
+
+@keyframes pageBackgroundShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes backgroundGridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(72px, 72px, 0); }
 }
 
 @keyframes backgroundDrift {
@@ -231,97 +328,108 @@
   50% { transform: translateY(-24px) rotate(12deg); opacity: 0.55; }
 }
 
-@keyframes clingsyFloat {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-14px) rotate(3deg); }
+@keyframes clingyLevelWobble {
+  0%, 100% { rotate: -4deg; }
+  50% { rotate: 7deg; }
 }
 
-@keyframes clingsyShadow {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 0.25; transform: scale(0.75); }
+@keyframes clingyObjectFloat {
+  0%, 100% { translate: 0 0; rotate: -4deg; }
+  50% { translate: 0 -12px; rotate: 5deg; }
 }
 
-@keyframes clingsySpark {
-  0%, 100% { transform: translateY(0) rotate(-10deg) scale(0.9); opacity: 0.45; }
-  50% { transform: translateY(-12px) rotate(15deg) scale(1.15); opacity: 0.9; }
-}
-
-@keyframes clingsyMessageIn {
+@keyframes clingyMessageIn {
   from { opacity: 0; transform: translateX(-8px); }
   to { opacity: 1; transform: translateX(0); }
 }
 
-@keyframes clingsyDance {
-  0%, 100% { transform: translateY(0) rotate(-7deg) scale(1); }
-  25% { transform: translateY(-15px) rotate(7deg) scale(1.04); }
-  50% { transform: translateY(0) rotate(-4deg) scale(0.98); }
-  75% { transform: translateY(-10px) rotate(6deg) scale(1.03); }
-}
-
 @media (max-width: 760px) {
-  .clingsy-section {
+  .clingy-section {
     padding-top: 30px;
     padding-bottom: 30px;
   }
 
-  .clingsy-card {
-    grid-template-columns: 1fr;
-    gap: 15px;
+  .clingy-card {
     padding: 32px 26px;
-    text-align: center;
   }
 
-  .clingsy-scene {
-    min-height: 240px;
-  }
-
-  .clingsy-copy > p {
-    margin-right: auto;
-    margin-left: auto;
-  }
-
-  .clingsy-message {
-    text-align: left;
-  }
-
-  .clingsy-copy h2 {
+  .clingy-heading h2 {
     font-size: 36px;
+  }
+
+  .clingy-level {
+    flex-basis: 135px;
+  }
+
+  .clingy-objects {
+    gap: 12px;
+  }
+
+  .clingy-object {
+    width: 90px;
+    height: 90px;
+    font-size: 30px;
+  }
+
+  .clingy-message p {
+    font-size: 17px;
   }
 }
 
 @media (max-width: 480px) {
-  .clingsy-section {
+  .clingy-section {
     padding-top: 25px;
     padding-bottom: 25px;
   }
 
-  .clingsy-card {
+  .clingy-card {
     padding: 28px 18px;
     border-radius: 22px;
   }
 
-  .clingsy-scene {
-    min-height: 220px;
+  .clingy-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 
-  .clingsy-ghost {
-    width: 150px;
-    height: 170px;
+  .clingy-heading h2 {
+    font-size: 32px;
   }
 
-  .clingsy-copy h2 {
-    font-size: 34px;
+  .clingy-level {
+    flex-basis: auto;
+    width: 100%;
+    min-height: 82px;
+    transform: none;
   }
 
-  .clingsy-message {
+  .clingy-objects {
+    gap: 8px;
+    margin: 22px 0 18px;
+  }
+
+  .clingy-object {
+    flex: 1;
+    width: auto;
+    height: 88px;
+    border-radius: 16px;
+    font-size: 27px;
+  }
+
+  .clingy-object small {
+    font-size: 9px;
+  }
+
+  .clingy-message {
     padding: 14px;
   }
 
-  .clingsy-message p {
+  .clingy-message p {
     font-size: 16px;
   }
 
-  .clingsy-button {
+  .clingy-button {
     width: 100%;
   }
 
@@ -333,12 +441,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .site-shell,
+  .animated-background::before,
   .background-blob,
   .background-star,
-  .clingsy-ghost,
-  .clingsy-shadow,
-  .clingsy-spark,
-  .clingsy-message p {
+  .clingy-level,
+  .clingy-object,
+  .clingy-message p {
     animation: none;
   }
 }
