@@ -17,6 +17,7 @@ import {
   WandSparkles,
 } from 'lucide-react';
 import GiftCorner from './GiftCorner.jsx';
+import Pinata from './Pinata.jsx';
 
 const CONFETTI_COLORS = ['#f47f9b', '#ffbd69', '#b9a0f8', '#82d7c5', '#fff4df'];
 
@@ -637,6 +638,8 @@ function App() {
         </section>
 
         <GiftCorner />
+
+        <Pinata />
 
         <section className="wish-section section" id="wish">
           <div className="wish-copy" data-reveal>

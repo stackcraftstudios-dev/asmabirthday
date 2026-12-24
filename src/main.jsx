@@ -5,6 +5,7 @@ import './styles.css';
 import './enhancements.css';
 import './playfulness.css';
 import './gift-corner.css';
+import './pinata.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
