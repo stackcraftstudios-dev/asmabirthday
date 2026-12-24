@@ -4,6 +4,7 @@ import App from './App.jsx';
 import './styles.css';
 import './enhancements.css';
 import './playfulness.css';
+import './gift-corner.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
